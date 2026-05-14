@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCWIS Care360 Admin Dashboard</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4aaa'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial' font-weight='700' fill='white'%3EC360%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main id="loginView" class="login-page">
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="brand-row">
+          <div class="brand-mark">C360</div>
+          <div>
+            <p class="eyebrow">Administrator Backend Panel</p>
+            <h1 id="loginTitle">SCWIS Care360</h1>
+            <p class="subcopy">Privacy-first, human-led campus wellness command center.</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            University email
+            <input id="email" type="email" value="counselor@uoi.edu" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" value="Care360!" autocomplete="current-password" required />
+          </label>
+          <label>
+            Role workspace
+            <select id="role">
+              <option value="admin">University Administrator</option>
+              <option value="counselor">Licensed Counselor</option>
+              <option value="analyst">BI & Governance Analyst</option>
+              <option value="student">Student Portal Preview</option>
+            </select>
+          </label>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button class="primary-button" type="submit">
+            <i data-lucide="log-in"></i>
+            Enter Dashboard
+          </button>
+        </form>
+
+        <div class="demo-strip">
+          <span>Demo login</span>
+          <strong>counselor@uoi.edu</strong>
+          <strong>Care360!</strong>
+        </div>
+      </section>
+
+      <section class="login-preview" aria-label="System logic preview">
+        <div class="logic-stack">
+          <div class="logic-node blue">
+            <i data-lucide="server-cog"></i>
+            <div>
+              <strong>3-tier edge-cloud deployment</strong>
+              <span>Private cloud core, 12 edge nodes, loose-coupled campus APIs.</span>
+            </div>
+          </div>
+          <div class="logic-node green">
+            <i data-lucide="shield-check"></i>
+            <div>
+              <strong>Privacy gate before analytics</strong>
+              <span>Granular consent, de-identification, RBAC, immutable audit logs.</span>
+            </div>
+          </div>
+          <div class="logic-node purple">
+            <i data-lucide="users-round"></i>
+            <div>
+              <strong>Human-led decision layer</strong>
+              <span>AI explains signals; licensed counselors approve every intervention.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="appView" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small">C360</div>
+          <div>
+            <strong>SCWIS Care360</strong>
+            <span>Administrator backend</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <button class="nav-item active" data-view="operations">
+            <i data-lucide="layout-dashboard"></i>
+            Operations Center
+          </button>
+          <button class="nav-item" data-view="journey">
+            <i data-lucide="route"></i>
+            Student Journey
+          </button>
+          <button class="nav-item" data-view="cases">
+            <i data-lucide="clipboard-list"></i>
+            Counselor Queue
+          </button>
+          <button class="nav-item" data-view="privacy">
+            <i data-lucide="shield-check"></i>
+            Privacy & Consent
+          </button>
+          <button class="nav-item" data-view="infrastructure">
+            <i data-lucide="network"></i>
+            Edge-Cloud Ops
+          </button>
+          <button class="nav-item" data-view="data">
+            <i data-lucide="database-zap"></i>
+            Data Model & Audit
+          </button>
+          <button class="nav-item" data-view="logic">
+            <i data-lucide="sparkles"></i>
+            Design Logic
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot online"></span>
+          Core rule: privacy before analytics; AI supports decisions; humans approve interventions.
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <button id="menuButton" class="icon-button" type="button" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <p class="eyebrow">University of Innovation</p>
+            <h2 id="workspaceTitle">SCWIS Care360 Admin Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="exportButton" class="ghost-button" type="button">
+              <i data-lucide="camera"></i>
+              Screenshot Mode
+            </button>
+            <div class="user-chip">
+              <span id="userInitials">LC</span>
+              <div>
+                <strong id="userName">Licensed Counselor</strong>
+                <small id="userRole">RBAC: Counselor workspace</small>
+              </div>
+            </div>
+            <button id="logoutButton" class="icon-button" type="button" aria-label="Log out">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </header>
+
+        <section id="operations" class="view active-view">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">Live operating model</p>
+              <h3>Smart Campus Wellness Information System Dashboard</h3>
+              <p>
+                A dashboard view of the proposed SCWIS Care360 architecture: resilient edge-cloud
+                infrastructure, privacy-first logic, human-led workflow, and role-specific modules.
+              </p>
+            </div>
+            <div class="principles">
+              <span><i data-lucide="shield"></i> Privacy-first governance</span>
+              <span><i data-lucide="user-check"></i> Human-led decisions</span>
+              <span><i data-lucide="cable"></i> Resilient decoupled integration</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric accent-blue">
+              <span>Students in ecosystem</span>
+              <strong>15,000</strong>
+              <small>University-wide coverage</small>
+            </article>
+            <article class="metric accent-green">
+              <span>Consent coverage</span>
+              <strong>87%</strong>
+              <small>Granular opt-in across approved sources</small>
+            </article>
+            <article class="metric accent-purple">
+              <span>Human reviews open</span>
+              <strong>18</strong>
+              <small>1 critical, 6 high, 11 medium/low</small>
+            </article>
+            <article class="metric accent-teal">
+              <span>System uptime</span>
+              <strong>99.5%</strong>
+              <small>12 edge nodes online</small>
+            </article>
+          </div>
+
+          <div class="pillar-grid">
+            <article class="pillar blue">
+              <div class="pillar-number">1</div>
+              <h3>Hybrid Edge-Cloud Physical Deployment</h3>
+              <p>Private cloud core, on-campus edge nodes, and decoupled campus system integration.</p>
+              <ul>
+                <li>AES-256 encrypted data warehouse</li>
+                <li>12 campus edge nodes, including 4 Wi-Fi dead-zone nodes</li>
+                <li>Loose-coupled LMS, gym, dining, and library APIs</li>
+              </ul>
+            </article>
+            <article class="pillar green">
+              <div class="pillar-number">2</div>
+              <h3>8-Tier Privacy-First Logical Architecture</h3>
+              <p>Data flows through consent, governance, secure BI, explainable risk, and feedback layers.</p>
+              <ul>
+                <li>Privacy governance is non-bypassable</li>
+                <li>AI is decision support only</li>
+                <li>Feedback improves policy and model thresholds</li>
+              </ul>
+            </article>
+            <article class="pillar purple">
+              <div class="pillar-number">3</div>
+              <h3>End-to-End Human-Led Workflow</h3>
+              <p>Five-stage operational process from data ingestion to continuous optimization.</p>
+              <ul>
+                <li>Risk grading uses sustained multi-source patterns</li>
+                <li>Licensed counselors validate context</li>
+                <li>No automated intervention or diagnosis</li>
+              </ul>
+            </article>
+            <article class="pillar orange">
+              <div class="pillar-number">4</div>
+              <h3>Role-Specific Core Functional Modules</h3>
+              <p>Separate student, counselor, administrator, and system-management workspaces.</p>
+              <ul>
+                <li>Student wellness and consent portal</li>
+                <li>Counselor risk review and case management</li>
+                <li>Aggregate admin BI and governance reports</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">8-tier data flow</p>
+                <h3>Privacy-first logical system pipeline</h3>
+              </div>
+              <span class="pill green">No data bypasses consent</span>
+            </div>
+            <div class="tier-pipeline" aria-label="Eight-tier SCWIS logical architecture">
+              <div class="tier blue"><strong>1</strong><span>Campus Data</span></div>
+              <div class="tier green"><strong>2</strong><span>Consent & Governance</span></div>
+              <div class="tier violet"><strong>3</strong><span>Secure BI Infrastructure</span></div>
+              <div class="tier orange"><strong>4</strong><span>AI-Assisted Risk Detection</span></div>
+              <div class="tier teal"><strong>5</strong><span>Decision Support</span></div>
+              <div class="tier navy"><strong>6</strong><span>Human Decision Layer</span></div>
+              <div class="tier red"><strong>7</strong><span>Student Support Actions</span></div>
+              <div class="tier darkteal"><strong>8</strong><span>Feedback & Audit</span></div>
+            </div>
+          </article>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">5-stage workflow</p>
+                  <h3>Operational progress today</h3>
+                </div>
+              </div>
+              <div class="stage-list" id="stageList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Risk distribution</p>
+                  <h3>Cases waiting for human review</h3>
+                </div>
+              </div>
+              <div class="bar-chart" aria-label="Risk distribution chart">
+                <div style="--value: 78"><span>Low</span><strong>78</strong></div>
+                <div style="--value: 42"><span>Medium</span><strong>42</strong></div>
+                <div style="--value: 18"><span>High</span><strong>18</strong></div>
+                <div style="--value: 6"><span>Critical</span><strong>6</strong></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="journey" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Student user journey map</p>
+                <h3>Privacy-first, human-led student experience</h3>
+              </div>
+              <span class="pill blue">Student remains in control</span>
+            </div>
+            <div class="journey-board" id="journeyBoard"></div>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel app-preview">
+              <div class="phone-frame">
+                <div class="phone-top"></div>
+                <h3>Care360 Student Portal</h3>
+                <p class="subcopy">Wellness check-in</p>
+                <div class="mood-grid">
+                  <button type="button">Calm</button>
+                  <button type="button">Tired</button>
+                  <button type="button">Stressed</button>
+                  <button type="button">Need support</button>
+                </div>
+                <div class="student-actions">
+                  <button type="button"><i data-lucide="calendar-plus"></i> Book appointment</button>
+                  <button type="button"><i data-lucide="book-open"></i> Resource library</button>
+                  <button type="button"><i data-lucide="phone-call"></i> One-tap crisis support</button>
+                </div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Autonomy safeguards</p>
+                  <h3>Consent settings visible to students</h3>
+                </div>
+              </div>
+              <div class="toggle-list">
+                <label><span>LMS activity</span><input type="checkbox" checked /></label>
+                <label><span>Gym access pattern</span><input type="checkbox" checked /></label>
+                <label><span>Dining frequency</span><input type="checkbox" checked /></label>
+                <label><span>Library building access</span><input type="checkbox" checked /></label>
+                <label><span>Predictive analytics</span><input type="checkbox" /></label>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="cases" class="view">
+          <div class="split-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Counselor dashboard</p>
+                  <h3>Explainable AI queue</h3>
+                </div>
+                <span class="pill amber">48-hour SLA</span>
+              </div>
+              <div class="case-list" id="caseList"></div>
+            </article>
+            <article id="caseDetail" class="panel detail-panel"></article>
+          </div>
+        </section>
+
+        <section id="privacy" class="view">
+          <div class="dashboard-grid">
+            <article class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Consent, privacy & data governance layer</p>
+                  <h3>Non-bypassable gate before BI or AI processing</h3>
+                </div>
+                <span class="pill green">FERPA/HIPAA aligned</span>
+              </div>
+              <div class="governance-grid">
+                <div><i data-lucide="toggle-right"></i><strong>Granular consent</strong><span>Students toggle approved data sources individually.</span></div>
+                <div><i data-lucide="filter"></i><strong>Data minimization</strong><span>Only approved, minimally invasive signals enter analytics.</span></div>
+                <div><i data-lucide="scan-face"></i><strong>PII de-identification</strong><span>Identity keys remain separated from analytical data marts.</span></div>
+                <div><i data-lucide="lock-keyhole"></i><strong>RBAC access control</strong><span>Counselors, admins, students, and analysts see different data.</span></div>
+                <div><i data-lucide="eraser"></i><strong>24-hour deletion</strong><span>Revoked raw data is deleted before downstream processing.</span></div>
+                <div><i data-lucide="file-lock-2"></i><strong>Immutable audit log</strong><span>Consent changes, reviews, and interventions are time-stamped.</span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Opt-in health</p>
+                  <h3>Approved data source coverage</h3>
+                </div>
+              </div>
+              <div class="source-list">
+                <div><span>LMS activity</span><meter min="0" max="100" value="91"></meter><strong>91%</strong></div>
+                <div><span>Gym access</span><meter min="0" max="100" value="76"></meter><strong>76%</strong></div>
+                <div><span>Dining frequency</span><meter min="0" max="100" value="82"></meter><strong>82%</strong></div>
+                <div><span>Library access</span><meter min="0" max="100" value="79"></meter><strong>79%</strong></div>
+                <div><span>Self check-ins</span><meter min="0" max="100" value="64"></meter><strong>64%</strong></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Bias & fairness audit</p>
+                  <h3>Quarterly governance score</h3>
+                </div>
+              </div>
+              <div class="audit-meter">
+                <div class="ring">92</div>
+                <p>Composite score from false positives, opt-out variance, outcome equity, and counselor review notes.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="infrastructure" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">3-tier physical deployment</p>
+                <h3>Hybrid edge-cloud operations map</h3>
+              </div>
+              <span class="pill green">Recovery within 2 hours</span>
+            </div>
+            <div class="infra-board">
+              <div class="cloud-zone">
+                <h3>3. Central Private Cloud Core</h3>
+                <div class="cloud-services">
+                  <div><i data-lucide="database"></i><strong>Encrypted Data Warehouse</strong><span>AES-256 at rest</span></div>
+                  <div><i data-lucide="chart-no-axes-combined"></i><strong>BI Analytics Platform</strong><span>Dashboards and trends</span></div>
+                  <div><i data-lucide="briefcase-medical"></i><strong>Counselor Backend</strong><span>Case records and notes</span></div>
+                  <div><i data-lucide="server"></i><strong>Recovery Nodes</strong><span>Redundant backups</span></div>
+                  <div><i data-lucide="shield-lock"></i><strong>RBAC Module</strong><span>Audit and compliance</span></div>
+                </div>
+              </div>
+              <div class="sync-connector">
+                <span>Secure encrypted synchronization</span>
+              </div>
+              <div class="edge-zone">
+                <h3>2. On-Campus Edge Computing Nodes</h3>
+                <div class="edge-grid" id="edgeGrid"></div>
+                <div class="edge-services">
+                  <span>Local encrypted cache</span>
+                  <span>Offline core services</span>
+                  <span>Auto-sync on reconnection</span>
+                </div>
+              </div>
+              <div class="api-zone">
+                <h3>1. Decoupled Campus System Integration Layer</h3>
+                <div class="api-grid">
+                  <span><i data-lucide="graduation-cap"></i>LMS</span>
+                  <span><i data-lucide="dumbbell"></i>Gym Access</span>
+                  <span><i data-lucide="credit-card"></i>Dining Card</span>
+                  <span><i data-lucide="book-open"></i>Library Access</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="data" class="view">
+          <div class="dashboard-grid">
+            <article class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Core ER logic</p>
+                  <h3>Database entities represented in the dashboard</h3>
+                </div>
+                <span class="pill blue">Crow's foot relationship logic</span>
+              </div>
+              <div class="entity-grid" id="entityGrid"></div>
+            </article>
+            <article class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">System audit log</p>
+                  <h3>Immutable compliance trail</h3>
+                </div>
+                <button class="ghost-button" type="button"><i data-lucide="download"></i> Export log</button>
+              </div>
+              <div class="audit-table">
+                <div class="audit-row head"><span>Time</span><span>Actor</span><span>Entity</span><span>Action</span><span>Status</span></div>
+                <div class="audit-row"><span>09:42</span><span>Counselor</span><span>Risk_Flag RF-1042</span><span>Reviewed rationale and opened case context</span><strong>Logged</strong></div>
+                <div class="audit-row"><span>09:31</span><span>System</span><span>Consent_Permission CP-7228</span><span>Revocation processed and queued raw-data deletion</span><strong>Logged</strong></div>
+                <div class="audit-row"><span>09:12</span><span>BI Engine</span><span>Wellness_CheckIn WK-8841</span><span>Pattern score calculated after consent validation</span><strong>Logged</strong></div>
+                <div class="audit-row"><span>08:55</span><span>Edge Node 04</span><span>System_Audit_Log LG-2049</span><span>Encrypted sync completed after reconnection</span><strong>Logged</strong></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="logic" class="view">
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Design logic explanation</p>
+                  <h3>System design rationale</h3>
+                </div>
+              </div>
+              <div class="report-copy">
+                <p>
+                  This website simulates an administrator backend panel for SCWIS Care360. It converts the
+                  system architecture into a working interface that can be visited, logged into, navigated,
+                  and used to demonstrate daily governance and operational monitoring.
+                </p>
+                <p>
+                  The dashboard is not a generic BI page. Its structure directly follows the six architecture
+                  diagrams: the executive overview becomes the Operations Center; the 8-tier architecture
+                  becomes the logical data pipeline; the workflow diagram becomes the counselor queue and
+                  stage monitor; the physical deployment diagram becomes Edge-Cloud Ops; the ER diagram becomes
+                  Data Model & Audit; and the student journey map becomes the Student Journey page.
+                </p>
+                <p>
+                  The visual logic is intentionally privacy-first. Consent appears before analytics, AI outputs
+                  are displayed as explainable decision-support signals, and every medium, high, or critical
+                  action requires a licensed counselor decision before support is delivered.
+                </p>
+              </div>
+            </article>
+            <article class="panel reference-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Source logic board</p>
+                  <h3>Architecture diagrams used to build the dashboard</h3>
+                </div>
+              </div>
+              <div class="reference-grid">
+                <img src="assets/executive-overview.png" alt="Executive architecture overview" />
+                <img src="assets/logical-architecture.png" alt="8-tier logical architecture" />
+                <img src="assets/operational-workflow.png" alt="End-to-end operational workflow" />
+                <img src="assets/physical-deployment.png" alt="3-tier physical deployment" />
+                <img src="assets/er-diagram.png" alt="Core database ER diagram" />
+                <img src="assets/student-journey.png" alt="Student user journey map" />
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
